@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Tic Tac Toe - Современная игра 2026</title>
+    <link rel="stylesheet" href="style.css">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="XO Игра">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <!-- Основной контейнер приложения -->
+    <div id="app" class="app-container">
+        
+        <!-- Главное меню -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-background"></div>
+            <div class="menu-content">
+                <div class="game-logo">
+                    <div class="logo-x">❌</div>
+                    <h1 class="logo-title">TIC</h1>
+                    <h1 class="logo-title">TAC</h1>
+                    <div class="logo-o">🔵</div>
+                </div>
+                <div class="menu-buttons">
+                    <button id="playButton" class="menu-button glass-button">
+                        <span class="button-icon">▶</span>
+                        <span class="button-text">Играть</span>
+                    </button>
+                    <button id="settingsButton" class="menu-button glass-button">
+                        <span class="button-icon">⚙</span>
+                        <span class="button-text">Настройки</span>
+                    </button>
+                    <button id="aboutButton" class="menu-button glass-button">
+                        <span class="button-icon">ℹ</span>
+                        <span class="button-text">Об игре</span>
+                    </button>
+                    <button id="exitButton" class="menu-button glass-button">
+                        <span class="button-icon">✕</span>
+                        <span class="button-text">Выход</span>
+                    </button>
+                </div>
+                <div class="menu-version">Версия 2026.1</div>
+            </div>
+        </div>
+
+        <!-- Экран выбора режима -->
+        <div id="modeSelectScreen" class="screen">
+            <div class="screen-background"></div>
+            <div class="screen-content">
+                <h2 class="screen-title">Выбор режима</h2>
+                <div class="mode-buttons">
+                    <button id="onePlayerButton" class="mode-button glass-button">
+                        <span class="mode-icon">👤</span>
+                        <span class="mode-text">1 игрок</span>
+                        <span class="mode-desc">Против компьютера</span>
+                    </button>
+                    <button id="twoPlayersButton" class="mode-button glass-button">
+                        <span class="mode-icon">👥</span>
+                        <span class="mode-text">2 игрока</span>
+                        <span class="mode-desc">Игра вдвоём</span>
+                    </button>
+                </div>
+                <button id="backFromModeButton" class="back-button glass-button">
+                    <span class="button-icon">←</span>
+                    <span class="button-text">Назад</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран выбора сложности -->
+        <div id="difficultyScreen" class="screen">
+            <div class="screen-background"></div>
+            <div class="screen-content">
+                <h2 class="screen-title">Сложность</h2>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-button glass-button" data-difficulty="easy">
+                        <span class="difficulty-icon">🌱</span>
+                        <span class="difficulty-text">Лёгкий</span>
+                        <span class="difficulty-desc">Случайные ходы</span>
+                    </button>
+                    <button class="difficulty-button glass-button" data-difficulty="medium">
+                        <span class="difficulty-icon">🌿</span>
+                        <span class="difficulty-text">Средний</span>
+                        <span class="difficulty-desc">Умная тактика</span>
+                    </button>
+                    <button class="difficulty-button glass-button" data-difficulty="impossible">
+                        <span class="difficulty-icon">🔥</span>
+                        <span class="difficulty-text">Невозможно</span>
+                        <span class="difficulty-desc">Алгоритм Minimax</span>
+                    </button>
+                </div>
+                <button id="backFromDifficultyButton" class="back-button glass-button">
+                    <span class="button-icon">←</span>
+                    <span class="button-text">Назад</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Игровой экран -->
+        <div id="gameScreen" class="screen">
+            <div id="gameBackground" class="game-background"></div>
+            <div class="game-content">
+                <!-- Счет -->
+                <div class="score-board">
+                    <div class="score-player score-blue">
+                        <div class="score-icon">🔵</div>
+                        <div class="score-name">Синий</div>
+                        <div id="blueScore" class="score-value">0</div>
+                    </div>
+                    <div class="score-divider">:</div>
+                    <div class="score-player score-red">
+                        <div class="score-icon">❌</div>
+                        <div class="score-name">Красный</div>
+                        <div id="redScore" class="score-value">0</div>
+                    </div>
+                </div>
+
+                <!-- Индикатор текущего игрока -->
+                <div id="playerIndicator" class="player-indicator">
+                    <span id="currentPlayerIcon" class="current-icon">🔵</span>
+                    <span id="currentPlayerText" class="current-text">Ход синего</span>
+                </div>
+
+                <!-- Игровое поле -->
+                <div class="game-board-container">
+                    <div id="gameBoard" class="game-board">
+                        <div class="cell" data-index="0"></div>
+                        <div class="cell" data-index="1"></div>
+                        <div class="cell" data-index="2"></div>
+                        <div class="cell" data-index="3"></div>
+                        <div class="cell" data-index="4"></div>
+                        <div class="cell" data-index="5"></div>
+                        <div class="cell" data-index="6"></div>
+                        <div class="cell" data-index="7"></div>
+                        <div class="cell" data-index="8"></div>
+                    </div>
+                    <!-- Линия победы -->
+                    <svg id="winLine" class="win-line" viewBox="0 0 300 300">
+                        <line id="winLineElement" x1="0" y1="0" x2="0" y2="0" stroke="url(#lineGradient)" stroke-width="4" stroke-linecap="round" opacity="0"/>
+                        <defs>
+                            <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ff006e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- Кнопки управления -->
+                <div class="game-controls">
+                    <button id="restartButton" class="control-button glass-button">
+                        <span class="button-icon">🔄</span>
+                        <span class="button-text">Заново</span>
+                    </button>
+                    <button id="menuFromGameButton" class="control-button glass-button">
+                        <span class="button-icon">🏠</span>
+                        <span class="button-text">Меню</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран настроек -->
+        <div id="settingsScreen" class="screen">
+            <div class="screen-background"></div>
+            <div class="screen-content">
+                <h2 class="screen-title">Настройки</h2>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-icon">✨</span>
+                            <span class="setting-label">Анимации</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="animationsToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-icon">🔊</span>
+                            <span class="setting-label">Звук</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-icon">📳</span>
+                            <span class="setting-label">Вибрация</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="vibrationToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-icon">🖥</span>
+                            <span class="setting-label">Полный экран</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="fullscreenToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button id="resetScoreButton" class="settings-reset-button glass-button">
+                    <span class="button-icon">🗑</span>
+                    <span class="button-text">Сбросить счёт</span>
+                </button>
+                <button id="backFromSettingsButton" class="back-button glass-button">
+                    <span class="button-icon">←</span>
+                    <span class="button-text">Назад</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран "Об игре" -->
+        <div id="aboutScreen" class="screen">
+            <div class="screen-background"></div>
+            <div class="screen-content">
+                <h2 class="screen-title">Об игре</h2>
+                <div class="about-content">
+                    <div class="about-logo">
+                        <span class="about-icon-big">🎮</span>
+                    </div>
+                    <p class="about-text">
+                        Современная версия классической игры<br>
+                        <strong>Крестики-Нолики</strong>
+                    </p>
+                    <p class="about-version">Версия 2026.1</p>
+                    <p class="about-description">
+                        Разработано с использованием<br>
+                        современных технологий и дизайна.<br>
+                        Glassmorphism, неоновое свечение,<br>
+                        плавные анимации и искусственный<br>
+                        интеллект на основе алгоритма Minimax.
+                    </p>
+                    <p class="about-tech">
+                        HTML5 • CSS3 • Vanilla JavaScript
+                    </p>
+                </div>
+                <button id="backFromAboutButton" class="back-button glass-button">
+                    <span class="button-icon">←</span>
+                    <span class="button-text">Назад</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Модальное окно победы -->
+        <div id="winModal" class="modal-overlay">
+            <div class="modal-content glass-modal">
+                <div id="winEmoji" class="win-emoji">🎉</div>
+                <h2 id="winTitle" class="win-title">Победа!</h2>
+                <p id="winMessage" class="win-message">Игрок победил!</p>
+                <div id="winPlayerIcon" class="win-player-icon">🔵</div>
+                <div class="modal-buttons">
+                    <button id="playAgainButton" class="modal-button glass-button">
+                        <span class="button-icon">🔄</span>
+                        <span class="button-text">Играть снова</span>
+                    </button>
+                    <button id="mainMenuFromWinButton" class="modal-button glass-button">
+                        <span class="button-icon">🏠</span>
+                        <span class="button-text">Главное меню</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно ничьей -->
+        <div id="drawModal" class="modal-overlay">
+            <div class="modal-content glass-modal">
+                <div class="win-emoji">🤝</div>
+                <h2 class="win-title">Ничья!</h2>
+                <p class="win-message">Достойная игра!</p>
+                <div class="draw-icons">
+                    <span>🔵</span>
+                    <span>🤝</span>
+                    <span>❌</span>
+                </div>
+                <div class="modal-buttons">
+                    <button id="playAgainFromDrawButton" class="modal-button glass-button">
+                        <span class="button-icon">🔄</span>
+                        <span class="button-text">Играть снова</span>
+                    </button>
+                    <button id="mainMenuFromDrawButton" class="modal-button glass-button">
+                        <span class="button-icon">🏠</span>
+                        <span class="button-text">Главное меню</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Конфетти контейнер -->
+        <div id="confettiContainer" class="confetti-container"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
